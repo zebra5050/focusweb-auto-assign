@@ -1,0 +1,19 @@
+{
+    "manifest_version": 3,
+    "name": "FocusWeb Auto Room Assigner",
+    "version": "1.0",
+    "description": "Reads Excel and auto-assigns rooms in FocusWeb.",
+    "permissions": ["scripting", "activeTab", "storage"],
+    "background": {
+        "service_worker": "background.js"
+    },
+    "action": {
+        "default_popupt": "popup.html"
+    },
+    "content_scripts": [
+        {
+            "matches": ["https://focusweb.corproot.com/*"],
+            "js": ["content_script.js"]
+        }
+    ]
+}
